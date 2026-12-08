@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: hakka-vibe-studio
+    runtime: static
+    buildCommand: echo "static site - no build needed"
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*.js
+        name: Cache-Control
+        value: public, max-age=300
+      - path: /*.css
+        name: Cache-Control
+        value: public, max-age=300
